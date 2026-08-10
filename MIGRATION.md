@@ -23,6 +23,9 @@ git clone https://github.com/ersan233-GiF/gmod-yolo-model.git
 # Ultra ULX（公开）
 git clone https://github.com/ersan233-GiF/Ultra-ULX.git
 git clone https://github.com/ersan233-GiF/ultra-ulx-devkit.git
+
+# Ultra ULX 开发版源码（私有，带注释，继续开发用）
+git clone https://github.com/ersan233-GiF/ultra-ulx-source.git
 ```
 
 > 私有仓库 clone 需要认证（见下文"凭据"）。
@@ -69,12 +72,23 @@ code --install-extension ms-python.vscode-pylance
 ### 3.4 GLuaLS / 项目配置
 - 把本仓库 `.luarc.json`、`.editorconfig`、`.vscode/` 复制到各 Lua 项目根。
 
-## 四、敏感文件提醒（迁移时手动复制，不入库）
+## 四、敏感文件 / 运行时配置（迁移时手动复制，不入库）
+
+### 4.1 敏感文件
 | 文件 | 说明 |
 |------|------|
 | `garrysmod/vision-proxy/.env` | 真实 API 密钥（DeepSeek/视觉），clone 后需重建 |
 | `garrysmod/copilot-proxy/rootCA.key` | 根 CA 私钥，谨慎保管 |
-| `garrysmod/data/` | 服务器运行时数据（用户组、封禁记录等） |
+
+### 4.2 服务器运行时配置（已打包备份）
+旧电脑已打包为 `E:\steam\steamapps\common\GarrysMod\_backup_config_20260810.zip`（约 2MB，含）：
+- `data/ultra_ulx/` — Ultra ULX 配置（MOTD / 封禁原因 / 广播 / 投票地图 / 沙盒限制 / 语言等）
+- `data/ulib/` — **用户组与用户权限**（groups.txt 及备份）
+- `cfg/` — 服务器配置（config.cfg / mapcycle.txt / mount.cfg 等）
+- `settings/` — 客户端/服务器设置
+
+> 迁移：把 zip 复制到新电脑，按原路径解压回 `garrysmod/` 下（**先关游戏**）。
+> 其他 `data/` 内容（actmod/easychat 等第三方插件数据）按需一并复制。
 
 ## 五、迁移后首次检查清单
 - [ ] 所有仓库 clone 成功且 `git pull` 无冲突
