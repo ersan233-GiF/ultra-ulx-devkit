@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "pollux.gmod-glua-ls",
+        "eamodio.gitlens",
+        "sumneko.lua"
+    ],
+    "unwantedRecommendations": []
+}
