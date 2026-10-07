@@ -1,0 +1,41 @@
+# Ultra ULX DevKit — 行尾与文本属性约定
+#
+# 为什么需要这个文件：
+#   本机 core.autocrlf=false。若仓库没有 .gitattributes，Windows 工作树里的文本文件
+#   会带上 CRLF 存进索引，而与另一台机器/另一份克隆（LF）比对时，就会出现
+#   "整文件重写"式的假改动 —— 内容一字未变，diff 却显示 44 insertions / 44 deletions。
+#   显式声明后，索引侧统一为 LF，工作树按平台约定检出，假改动消失。
+#
+# 与私有源库 ultra-ulx-source 的 .gitattributes 保持同一约定。
+
+* text=auto
+
+# Lua 源文件
+*.lua text eol=lf
+
+# JSON / 配置文件
+*.json text eol=lf
+*.jsonc text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Shell 脚本（Git Bash 下执行，必须 LF）
+*.sh text eol=lf
+*.bash text eol=lf
+
+# YAML
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# PowerShell 脚本：Windows 原生 CRLF，交由 autocrlf 平台约定处理，不强制
+*.ps1 text
+
+# 二进制资源不参与行尾转换
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary
+*.7z binary
+*.exe binary
+*.dll binary
+*.luac binary
